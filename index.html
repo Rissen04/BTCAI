@@ -21,7 +21,7 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
             box-sizing: border-box;
         }
-        /* タブメニュー（4つに拡張） */
+        /* タブメニュー */
         .tabs {
             display: flex;
             flex-wrap: wrap;
@@ -40,7 +40,7 @@
             font-size: 13px;
             font-weight: bold;
             cursor: pointer;
-            flex: 1 1 45%; /* スマホ2列表示に対応 */
+            flex: 1 1 45%;
             border-radius: 6px;
             transition: 0.3s;
         }
@@ -92,15 +92,17 @@
             overflow: hidden;
         }
 
-        /* ページ4: ニュース */
-        .news-list { text-align: left; max-height: 400px; overflow-y: auto; }
+        /* ページ4: ニュース（ここを大幅に改良） */
+        .news-list { text-align: left; }
         .news-item {
-            padding: 10px; border-bottom: 1px solid #333; transition: 0.2s;
-            display: block; text-decoration: none; color: #fff;
+            padding: 14px; border-bottom: 1px solid #333; transition: 0.2s;
+            display: flex; justify-content: space-between; align-items: center;
+            text-decoration: none; color: #fff; background: #2a2a32; margin-bottom: 8px; border-radius: 8px;
         }
-        .news-item:hover { background: #2a2a32; }
-        .news-title { font-size: 14px; font-weight: bold; color: #f7931a; margin-bottom: 4px; }
-        .news-meta { font-size: 11px; color: #888; }
+        .news-item:hover { background: #34343d; border-left: 4px solid #f7931a; }
+        .news-title { font-size: 14px; font-weight: bold; color: #ffffff; }
+        .news-meta { font-size: 11px; color: #f7931a; margin-top: 4px; font-weight: bold; }
+        .arrow { color: #a0a0a5; font-size: 16px; margin-left: 10px; }
 
         /* ボタン */
         .main-btn {
@@ -115,6 +117,7 @@
 <body>
 
 <div class="container">
+    <!-- タブメニュー -->
     <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('monitor')">Liveモニター</button>
         <button class="tab-btn" onclick="switchTab('simulator')">AI投資予想</button>
@@ -122,6 +125,7 @@
         <button class="tab-btn" onclick="switchTab('news')">関連ニュース</button>
     </div>
 
+    <!-- ページ1: リアルタイムモニター -->
     <div id="page-monitor" class="page active">
         <h1>BTC AI予測シグナル</h1>
         <p style="text-align:center; color:#a0a0a5; margin:0;">現在のビットコイン価格 (JPY)</p>
@@ -136,6 +140,7 @@
         <div class="timer" id="timer-text">次の自動更新まで: --秒</div>
     </div>
 
+    <!-- ページ2: 投資シミュレーター -->
     <div id="page-simulator" class="page">
         <h1>AI将来投資シミュレータ</h1>
         <p style="text-align:center; color:#a0a0a5; margin:0;">現在のレートベースで算出</p>
@@ -170,47 +175,76 @@
         <p id="simulation-advice" style="font-size:12px; color:#ccc; margin-top:10px; text-align:left; line-height:1.4;"></p>
     </div>
 
+    <!-- ページ3: 本格チャート -->
     <div id="page-chart" class="page">
         <h1>BTC / JPY リアルタイムチャート</h1>
         <div class="chart-container">
             <div id="tradingview_chart"></div>
-            </div>
-    </div>
-
-    <div id="page-news" class="page">
-        <h1>ビットコイン最新ニュース</h1>
-        <div class="news-list" id="news-container">
-            <div style="text-align:center; padding:20px; color:#aaa;">ニュースを読み込み中...</div>
         </div>
     </div>
 
-    <div class="info">※価格情報：CoinGecko API / チャート提供：TradingView / ニュース：CryptoCompare API</div>
+    <!-- ページ4: 関連ニュース（確実に動く日本語リンクハブ） -->
+    <div id="page-news" class="page">
+        <h1>ビットコイン最新ニュース</h1>
+        <p style="text-align:center; color:#a0a0a5; font-size:12px; margin-top:0; margin-bottom:15px;">タップすると各社の最新ニュース（日本語）に飛びます</p>
+        
+        <div class="news-list">
+            <a href="https://news.yahoo.co.jp/search?p=%E3%83%93%E3%83%83%E3%83%88%E3%82%B3%E3%82%A4%E3%83%B3&ei=utf-8" target="_blank" class="news-item">
+                <div>
+                    <div class="news-title">Yahoo!ニュース「ビットコイン」検索</div>
+                    <div class="news-meta">リアルタイム・世論の反応</div>
+                </div>
+                <div class="arrow">➔</div>
+            </a>
+
+            <a href="https://coinpost.jp/" target="_blank" class="news-item">
+                <div>
+                    <div class="news-title">CoinPost (コインポスト)</div>
+                    <div class="news-meta">日本最大級の仮想通貨専門メディア</div>
+                </div>
+                <div class="arrow">➔</div>
+            </a>
+
+            <a href="https://www.coindeskjapan.com/" target="_blank" class="news-item">
+                <div>
+                    <div class="news-title">CoinDesk JAPAN</div>
+                    <div class="news-meta">世界の経済動向とビットコイン情報</div>
+                </div>
+                <div class="arrow">➔</div>
+            </a>
+
+            <a href="https://jp.cointelegraph.com/" target="_blank" class="news-item">
+                <div>
+                    <div class="news-title">コインテレグラフ ジャパン</div>
+                    <div class="news-meta">最新の技術動向・海外市況の翻訳</div>
+                </div>
+                <div class="arrow">➔</div>
+            </a>
+        </div>
+    </div>
+
+    <div class="info">※価格情報：CoinGecko API / チャート提供：TradingView</div>
 </div>
 
 <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
-
 <script>
     const INTERVAL_TIME = 30; 
     let countdown = INTERVAL_TIME;
     let timerInterval = null;
     let currentBtcPrice = 0;
 
-    // タブ切り替えロジック
     function switchTab(tabName) {
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
         document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
 
-        // アクティブなボタンとページの切り替え
         const btnIndex = { 'monitor':0, 'simulator':1, 'chart':2, 'news':3 }[tabName];
         document.querySelectorAll('.tab-btn')[btnIndex].classList.add('active');
         document.getElementById(`page-${tabName}`).classList.add('active');
 
         if(tabName === 'simulator') calculateSimulation();
         if(tabName === 'chart') loadTradingViewChart();
-        if(tabName === 'news') fetchNews();
     }
 
-    // データ取得とAI判定
     async function fetchBitcoinData() {
         document.querySelectorAll('.class-btc-live').forEach(el => el.innerText = "更新中...");
         try {
@@ -250,7 +284,6 @@
         }
     }
 
-    // 投資シミュレーター計算
     function calculateSimulation() {
         const inputAmount = parseFloat(document.getElementById('invest-amount').value);
         if (!inputAmount || inputAmount <= 0 || currentBtcPrice === 0) return;
@@ -269,10 +302,9 @@
         document.getElementById('simulation-advice').innerHTML = `💡 <b>AIアドバイス:</b><br>今 ¥${inputAmount.toLocaleString()} を投資すると、強気シナリオでは最大で <b>¥${Math.round(bullishResult).toLocaleString()}</b> 前後になるポテンシャルがあります。`;
     }
 
-    // TradingView チャートの生成
     let chartLoaded = false;
     function loadTradingViewChart() {
-        if (chartLoaded) return; // 2回目以降は再生成しない
+        if (chartLoaded) return;
         new TradingView.widget({
             "width": "100%",
             "height": 350,
@@ -291,39 +323,6 @@
         chartLoaded = true;
     }
 
-    // ニュースデータの取得（CryptoCompare APIを使用）
-    async function fetchNews() {
-        const container = document.getElementById('news-container');
-        container.innerHTML = '<div style="text-align:center; padding:20px; color:#aaa;">最新ニュースを読み込み中...</div>';
-
-        try {
-            const response = await fetch('https://min-api.cryptocompare.com/data/v2/news/?lang=EN');
-            const data = await response.json();
-            
-            if (data && data.Data && data.Data.length > 0) {
-                container.innerHTML = '';
-                // 直近のニュースを10件表示
-                const newsItems = data.Data.slice(0, 10);
-                newsItems.forEach(item => {
-                    const date = new Date(item.published_on * 1000).toLocaleDateString("ja-JP");
-                    const html = `
-                        <a href="${item.url}" target="_blank" class="news-item">
-                            <div class="news-title">${item.title}</div>
-                            <div class="news-meta">配信元: ${item.source_info.name} | 日付: ${date}</div>
-                        </a>
-                    `;
-                    container.insertAdjacentHTML('beforeend', html);
-                });
-            } else {
-                container.innerHTML = '<div style="text-align:center; padding:20px; color:#aaa;">ニュースが見つかりませんでした。</div>';
-            }
-        } catch (error) {
-            console.error(error);
-            container.innerHTML = '<div style="text-align:center; padding:20px; color:#aaa;">ニュースの取得に失敗しました。</div>';
-        }
-    }
-
-    // タイマー管理
     function startTimer() {
         clearInterval(timerInterval);
         countdown = INTERVAL_TIME;
@@ -344,10 +343,8 @@
         startTimer();
     }
 
-    // アプリ初期起動
     fetchBitcoinData();
     startTimer();
 </script>
-
 </body>
 </html>
